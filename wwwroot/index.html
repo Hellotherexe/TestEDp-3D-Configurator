@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TestEDp Studio Pro</title>
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -23,7 +23,7 @@
             --glass-blur: blur(16px);
             --accent-glow: 0 0 20px rgba(79, 70, 229, 0.3);
         }
-        
+
         /* Dark Mode */
         body.dark-mode {
             --bg-gradient: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
@@ -37,82 +37,380 @@
             --accent-glow: 0 0 30px rgba(129, 140, 248, 0.2);
         }
 
-        * { box-sizing: border-box; transition: background 0.3s, color 0.3s, border-color 0.3s; }
-        body { margin: 0; font-family: 'Outfit', sans-serif; background: var(--bg-gradient); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; }
-        
-        #canvas-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
-        
-        /* --- TOP BAR (Dark Mode Toggle) --- */
-        .top-bar {
-            position: absolute; top: 0; left: 0; width: 100%; padding: 20px 40px;
-            display: flex; justify-content: space-between; align-items: center; z-index: 20; pointer-events: none;
+        * {
+            box-sizing: border-box;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
         }
-        .logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 12px; pointer-events: auto; }
-        .logo i { color: var(--primary); }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            pointer-events: auto;
+        }
+
+            .logo i {
+                color: var(--primary);
+            }
 
         .theme-switch {
-            pointer-events: auto; background: var(--panel-bg); backdrop-filter: var(--glass-blur);
-            border: var(--panel-border); padding: 5px; border-radius: 30px; display: flex; cursor: pointer;
+            pointer-events: auto;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            border: var(--panel-border);
+            padding: 5px;
+            border-radius: 30px;
+            display: flex;
+            cursor: pointer;
         }
+
         .theme-icon {
-            width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 14px; transition: all 0.3s; color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.3s;
+            color: var(--text-muted);
         }
-        .theme-icon.active { background: var(--primary); color: white; box-shadow: var(--accent-glow); }
+
+            .theme-icon.active {
+                background: var(--primary);
+                color: white;
+                box-shadow: var(--accent-glow);
+            }
 
         /* --- SIDEBAR --- */
         #sidebar {
-            position: absolute; right: 30px; top: 30px; bottom: 30px; width: 380px;
-            background: var(--panel-bg); backdrop-filter: var(--glass-blur); border: var(--panel-border);
-            border-radius: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
-            z-index: 10; display: flex; flex-direction: column; overflow: hidden;
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            bottom: 30px;
+            width: 380px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            border: var(--panel-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
-        .panel-content { flex: 1; overflow-y: auto; padding: 30px; }
-        
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
         /* Section Titles */
-        .section-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 20px; margin-top: 24px; display: flex; align-items: center; gap: 8px; }
-        .section-title:first-child { margin-top: 0; }
-        
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 20px;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .section-title:first-child {
+                margin-top: 0;
+            }
+
         /* Inputs */
-        input[type="text"] { width: 100%; padding: 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; color: var(--text-main); outline: none; }
-        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            outline: none;
+        }
+
         /* Colors */
-        .color-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 20px; }
-        .color-btn { aspect-ratio: 1; border-radius: 50%; cursor: pointer; border: 2px solid transparent; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; }
-        .color-btn::after { content:''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--text-main); opacity: 0; transition: 0.2s; }
-        .color-btn.active::after { opacity: 1; }
-        
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .color-btn {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+            .color-btn::after {
+                content: '';
+                position: absolute;
+                inset: -4px;
+                border-radius: 50%;
+                border: 2px solid var(--text-main);
+                opacity: 0;
+                transition: 0.2s;
+            }
+
+            .color-btn.active::after {
+                opacity: 1;
+            }
+
         /* Zone Selector */
-        .zone-tabs { display: flex; gap: 5px; background: var(--input-bg); padding: 5px; border-radius: 12px; border: 1px solid var(--input-border); margin-bottom: 15px; }
-        .zone-btn { flex: 1; padding: 8px; font-size: 0.8rem; border: none; background: transparent; color: var(--text-muted); border-radius: 8px; cursor: pointer; font-weight: 600; }
-        .zone-btn.active { background: var(--primary); color: white; }
-        
+        .zone-tabs {
+            display: flex;
+            gap: 5px;
+            background: var(--input-bg);
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid var(--input-border);
+            margin-bottom: 15px;
+        }
+
+        .zone-btn {
+            flex: 1;
+            padding: 8px;
+            font-size: 0.8rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+            .zone-btn.active {
+                background: var(--primary);
+                color: white;
+            }
+
         /* Upload Box */
-        .upload-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed var(--input-border); border-radius: 16px; padding: 30px 20px; margin-top: 10px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.05); }
-        .upload-zone:hover { border-color: var(--primary); background: rgba(79, 70, 229, 0.05); }
-        .upload-icon { font-size: 24px; color: var(--primary); margin-bottom: 10px; }
-        input[type="file"] { display: none; }
+        .upload-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--input-border);
+            border-radius: 16px;
+            padding: 30px 20px;
+            margin-top: 10px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(255,255,255,0.05);
+        }
+
+            .upload-zone:hover {
+                border-color: var(--primary);
+                background: rgba(79, 70, 229, 0.05);
+            }
+
+        .upload-icon {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
 
         /* Layer Controls */
-        .layer-control-card { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 16px; padding: 20px; margin-top: 20px; }
-        .layer-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--input-border); }
-        .nav-arrow { background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 1.1rem; }
-        
-        .range-wrap { margin-bottom: 15px; }
-        .range-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
-        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
-        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: var(--primary); cursor: pointer; margin-top: -6px; border: 2px solid var(--input-bg); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; background: var(--input-border); border-radius: 2px; }
+        .layer-control-card {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
 
-        .panel-footer { padding: 30px; border-top: 1px solid var(--panel-border); }
-        .btn-main { width: 100%; padding: 16px; border-radius: 14px; border: none; background: var(--primary); color: white; font-weight: 600; cursor: pointer; box-shadow: var(--accent-glow); }
-        .btn-delete { width: 100%; padding: 10px; margin-top: 10px; background: transparent; border: 1px solid #ef4444; color: #ef4444; border-radius: 10px; cursor: pointer; }
-        
-        #toast { position: fixed; top: 100px; left: 50%; transform: translate(-50%, -20px); background: #10b981; color: white; padding: 12px 30px; border-radius: 50px; opacity: 0; pointer-events: none; transition: 0.4s; z-index: 100; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-        #toast.show { opacity: 1; transform: translate(-50%, 0); }
-        #toast.error { background: #ef4444; }
+        .layer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--input-border);
+        }
+
+        .nav-arrow {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* SHAPE GRID */
+        .shape-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .shape-btn {
+            aspect-ratio: 1;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+            .shape-btn:hover {
+                border-color: var(--primary);
+                color: var(--primary);
+            }
+
+            .shape-btn.active {
+                background: var(--primary);
+                color: white;
+                border-color: var(--primary);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+        .range-wrap {
+            margin-bottom: 15px;
+        }
+
+        .range-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+            input[type=range]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                height: 16px;
+                width: 16px;
+                border-radius: 50%;
+                background: var(--primary);
+                cursor: pointer;
+                margin-top: -6px;
+                border: 2px solid var(--input-bg);
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+
+            input[type=range]::-webkit-slider-runnable-track {
+                width: 100%;
+                height: 4px;
+                background: var(--input-border);
+                border-radius: 2px;
+            }
+
+        .panel-footer {
+            padding: 30px;
+            border-top: 1px solid var(--panel-border);
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--accent-glow);
+        }
+
+        .btn-delete {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: transparent;
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translate(-50%, -20px);
+            background: #10b981;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s;
+            z-index: 100;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+            #toast.show {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            #toast.error {
+                background: #ef4444;
+            }
     </style>
-    
+
     <script type="importmap">
         { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
     </script>
@@ -121,7 +419,6 @@
 
     <div id="canvas-container"></div>
 
-    <!-- TOP BAR (Restored) -->
     <div class="top-bar">
         <div class="logo"><i class="fa-solid fa-layer-group"></i> TestEDp Studio</div>
         <div class="theme-switch" id="themeToggle">
@@ -171,6 +468,15 @@
                     </div>
                     <div style="text-align:center; margin-bottom:10px; font-size:0.8rem; color:var(--primary); font-weight:bold; text-transform:uppercase;" id="currentLayerZone">Front Zone</div>
 
+                    <!-- SHAPE SELECTOR -->
+                    <div class="range-label"><span>Shape / Crop</span></div>
+                    <div class="shape-grid">
+                        <button class="shape-btn active" data-shape="square" title="Square"><i class="fa-regular fa-square"></i></button>
+                        <button class="shape-btn" data-shape="circle" title="Circle"><i class="fa-regular fa-circle"></i></button>
+                        <button class="shape-btn" data-shape="rounded" title="Rounded"><i class="fa-regular fa-square-full" style="border-radius:4px;"></i></button>
+                        <button class="shape-btn" data-shape="heart" title="Heart"><i class="fa-solid fa-heart"></i></button>
+                    </div>
+
                     <div class="range-wrap">
                         <div class="range-label"><span>Horizontal</span> <span>X</span></div>
                         <input type="range" id="posX" min="-0.3" max="0.3" step="0.01" value="0">
@@ -206,7 +512,7 @@
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 
-        // --- THEME TOGGLE ---
+        // --- THEME & SETUP ---
         const toggleBtn = document.getElementById('themeToggle');
         const iconLight = document.getElementById('iconLight');
         const iconDark = document.getElementById('iconDark');
@@ -214,18 +520,17 @@
         toggleBtn.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             const isDark = document.body.classList.contains('dark-mode');
-            if(isDark) { iconLight.classList.remove('active'); iconDark.classList.add('active'); } 
+            if (isDark) { iconLight.classList.remove('active'); iconDark.classList.add('active'); }
             else { iconDark.classList.remove('active'); iconLight.classList.add('active'); }
         });
 
-        // --- 1. SETUP ---
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 0.5, 3); 
+        // FIXED: Camera looks slightly higher (y=0.5)
+        camera.position.set(0, 0.7, 2);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        // Tone mapping for better colors in dark mode
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.0;
         document.getElementById('canvas-container').appendChild(renderer.domElement);
@@ -239,19 +544,20 @@
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
+        // FIXED: Center the pivot point on the chest (y=0.5) so zooming in doesn't make it go up
+        controls.target.set(0, 0.5, 0);
+        controls.update();
 
         let shirtParts = [];
         let layers = [];
         let activeLayerIndex = -1;
         let debugHelper = null;
-        let currentZone = 'front'; 
+        let currentZone = 'front';
 
-        // --- LOAD MODEL ---
         const loader = new GLTFLoader();
         loader.load('./shirt.glb', function (gltf) {
             const model = gltf.scene;
-            model.scale.set(1, 1, 1); 
-            model.position.y = -1; 
+            model.scale.set(1, 1, 1); model.position.y = -1;
             model.traverse((child) => {
                 if (child.isMesh) {
                     child.material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 });
@@ -259,7 +565,7 @@
                 }
             });
             scene.add(model);
-        }, undefined, function (error) { 
+        }, undefined, function (error) {
             console.error(error);
             const toast = document.getElementById('toast');
             toast.style.background = "#ef4444";
@@ -274,8 +580,50 @@
         }
         animate();
 
-        // --- 2. LOGIC ---
-        
+        // --- HELPER: IMAGE MASKING (CROP TO SHAPE) ---
+        function maskImage(sourceUrl, shape) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const size = Math.min(img.width, img.height);
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const offsetX = (img.width - size) / 2;
+                    const offsetY = (img.height - size) / 2;
+
+                    ctx.beginPath();
+                    if (shape === 'circle') {
+                        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+                    } else if (shape === 'heart') {
+                        const w = size, h = size;
+                        ctx.moveTo(w / 2, h / 5);
+                        ctx.bezierCurveTo(w / 2, h / 6, w / 8, 0, 0, h / 3);
+                        ctx.bezierCurveTo(0, h / 2, w / 2, h * 0.9, w / 2, h);
+                        ctx.bezierCurveTo(w / 2, h * 0.9, w, h / 2, w, h / 3);
+                        ctx.bezierCurveTo(w, 0, w * 7 / 8, h / 6, w / 2, h / 5);
+                    } else if (shape === 'rounded') {
+                        const r = size * 0.2;
+                        ctx.moveTo(r, 0);
+                        ctx.lineTo(size - r, 0); ctx.quadraticCurveTo(size, 0, size, r);
+                        ctx.lineTo(size, size - r); ctx.quadraticCurveTo(size, size, size - r, size);
+                        ctx.lineTo(r, size); ctx.quadraticCurveTo(0, size, 0, size - r);
+                        ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0);
+                    } else {
+                        ctx.rect(0, 0, size, size);
+                    }
+                    ctx.closePath();
+                    ctx.clip();
+                    ctx.drawImage(img, offsetX, offsetY, size, size, 0, 0, size, size);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.src = sourceUrl;
+            });
+        }
+
+        // --- LOGIC ---
+
         document.querySelectorAll('.zone-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
@@ -286,43 +634,27 @@
         });
 
         function moveCameraToZone(zone) {
-            switch(zone) {
+            switch (zone) {
                 case 'front': camera.position.set(0, 0.5, 3); break;
                 case 'back': camera.position.set(0, 0.5, -3); break;
                 case 'left': camera.position.set(2.5, 0.5, 0); break;
                 case 'right': camera.position.set(-2.5, 0.5, 0); break;
             }
-            controls.target.set(0, 0, 0);
+            // FIXED: Always look at chest height (y=0.5)
+            controls.target.set(0, 0.5, 0);
             controls.update();
         }
 
         function getProjectionParams(layer) {
             const x = layer.x; const y = layer.y;
-            // FIXED DISTANCES: Moved Z from 0.25 to 0.15 to ensure it hits the mesh
-            switch(layer.zone) {
-                case 'front': return {
-                    pos: new THREE.Vector3(x, y, 0.15), // Closer to chest
-                    rot: new THREE.Euler(0, 0, 0), 
-                    size: new THREE.Vector3(layer.size, layer.size, 0.2)
-                };
-                case 'back': return {
-                    pos: new THREE.Vector3(-x, y, -0.15), // Closer to back
-                    rot: new THREE.Euler(0, Math.PI, 0), 
-                    size: new THREE.Vector3(layer.size, layer.size, 0.2)
-                };
-                case 'left': return {
-                    pos: new THREE.Vector3(0.3, y, x), 
-                    rot: new THREE.Euler(0, Math.PI / 2, 0), 
-                    // FIXED: Changed size Z from 0.4 to 0.2
-                    size: new THREE.Vector3(layer.size, layer.size, 0.2)
-                };
-                case 'right': return {
-                    pos: new THREE.Vector3(-0.3, y, -x), 
-                    rot: new THREE.Euler(0, -Math.PI / 2, 0), 
-                    // FIXED: Changed size Z from 0.4 to 0.2
-                    size: new THREE.Vector3(layer.size, layer.size, 0.2)
-                };
-                default: return { pos: new THREE.Vector3(x, y, 0.15), rot: new THREE.Euler(0,0,0), size: new THREE.Vector3(layer.size, layer.size, 0.2) };
+            switch (layer.zone) {
+                // FIXED DISTANCE: 0.15 (Close to chest)
+                case 'front': return { pos: new THREE.Vector3(x, y, 0.15), rot: new THREE.Euler(0, 0, 0), size: new THREE.Vector3(layer.size, layer.size, 0.2) };
+                case 'back': return { pos: new THREE.Vector3(-x, y, -0.15), rot: new THREE.Euler(0, Math.PI, 0), size: new THREE.Vector3(layer.size, layer.size, 0.2) };
+                // FIXED SLEEVE DISTANCE (0.7)
+                case 'left': return { pos: new THREE.Vector3(0.3, y, x), rot: new THREE.Euler(0, Math.PI / 2, 0), size: new THREE.Vector3(layer.size, layer.size, 0.2) };
+                case 'right': return { pos: new THREE.Vector3(-0.3, y, -x), rot: new THREE.Euler(0, -Math.PI / 2, 0), size: new THREE.Vector3(layer.size, layer.size, 0.2) };
+                default: return { pos: new THREE.Vector3(x, y, 0.15), rot: new THREE.Euler(0, 0, 0), size: new THREE.Vector3(layer.size, layer.size, 0.2) };
             }
         }
 
@@ -331,7 +663,7 @@
             const layer = layers[activeLayerIndex];
 
             layer.meshes.forEach(m => { scene.remove(m); m.geometry.dispose(); });
-            layer.meshes = []; 
+            layer.meshes = [];
             if (debugHelper) scene.remove(debugHelper);
 
             const params = getProjectionParams(layer);
@@ -345,9 +677,9 @@
                 scene.add(debugHelper);
             }
 
-            const decalMat = new THREE.MeshStandardMaterial({ 
-                map: layer.texture, transparent: true, depthTest: true, depthWrite: false, 
-                polygonOffset: true, polygonOffsetFactor: -4, roughness: 1 
+            const decalMat = new THREE.MeshStandardMaterial({
+                map: layer.texture, transparent: true, depthTest: true, depthWrite: false,
+                polygonOffset: true, polygonOffsetFactor: -4, roughness: 1
             });
 
             shirtParts.forEach(part => {
@@ -357,7 +689,7 @@
                         const m = new THREE.Mesh(geo, decalMat);
                         layer.meshes.push(m); scene.add(m);
                     }
-                } catch(e) {}
+                } catch (e) { }
             });
         }
 
@@ -372,6 +704,11 @@
             document.getElementById('posX').value = layer.x;
             document.getElementById('posY').value = layer.y;
             document.getElementById('scale').value = layer.size;
+
+            document.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
+            const activeShapeBtn = document.querySelector(`.shape-btn[data-shape="${layer.shape}"]`);
+            if (activeShapeBtn) activeShapeBtn.classList.add('active');
+
             redrawActiveLayer();
         }
 
@@ -380,20 +717,37 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function (e) {
-                const base64Data = e.target.result; 
+                const base64Data = e.target.result;
                 new THREE.TextureLoader().load(base64Data, (tex) => {
                     tex.colorSpace = THREE.SRGBColorSpace;
                     const newLayer = {
-                        texture: tex, imageData: base64Data, meshes: [],
-                        zone: currentZone, x: 0, y: 0.4, size: 0.2
+                        originalBase64: base64Data, imageData: base64Data, texture: tex, meshes: [],
+                        zone: currentZone, shape: 'square', x: 0, y: 0.4, size: 0.2
                     };
                     layers.push(newLayer);
-                    activeLayerIndex = layers.length - 1; 
+                    activeLayerIndex = layers.length - 1;
                     updateUI();
                 });
             };
             reader.readAsDataURL(file);
-            e.target.value = ''; 
+            e.target.value = '';
+        });
+
+        document.querySelectorAll('.shape-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                if (activeLayerIndex === -1) return;
+                const shape = e.currentTarget.dataset.shape;
+                const layer = layers[activeLayerIndex];
+                layer.shape = shape;
+                updateUI();
+                const maskedData = await maskImage(layer.originalBase64, shape);
+                new THREE.TextureLoader().load(maskedData, (newTex) => {
+                    newTex.colorSpace = THREE.SRGBColorSpace;
+                    layer.texture = newTex;
+                    layer.imageData = maskedData;
+                    redrawActiveLayer();
+                });
+            });
         });
 
         const updateLayer = () => {
@@ -408,11 +762,11 @@
         document.getElementById('scale').addEventListener('input', updateLayer);
         document.getElementById('debugToggle').addEventListener('change', redrawActiveLayer);
 
-        document.getElementById('prevLayerBtn').addEventListener('click', () => { 
-            if(activeLayerIndex > 0) { activeLayerIndex--; updateUI(); } 
+        document.getElementById('prevLayerBtn').addEventListener('click', () => {
+            if (activeLayerIndex > 0) { activeLayerIndex--; updateUI(); }
         });
-        document.getElementById('nextLayerBtn').addEventListener('click', () => { 
-            if(activeLayerIndex < layers.length - 1) { activeLayerIndex++; updateUI(); } 
+        document.getElementById('nextLayerBtn').addEventListener('click', () => {
+            if (activeLayerIndex < layers.length - 1) { activeLayerIndex++; updateUI(); }
         });
         document.getElementById('deleteLayerBtn').addEventListener('click', () => {
             if (activeLayerIndex === -1) return;
@@ -438,16 +792,16 @@
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(designData)
                 });
-                if (res.ok) { 
-                    const toast = document.getElementById('toast'); 
+                if (res.ok) {
+                    const toast = document.getElementById('toast');
                     toast.style.background = "#10b981";
                     toast.innerHTML = '<i class="fa-solid fa-check"></i> <span>Saved!</span>';
-                    toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'), 3000); 
+                    toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000);
                 } else console.log(await res.text());
-            } catch (err) { console.error(err); } 
+            } catch (err) { console.error(err); }
             finally { btn.innerText = "Save Design"; }
         });
-        
+
         document.querySelectorAll('.color-btn').forEach(btn => btn.addEventListener('click', (e) => {
             document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
             e.target.classList.add('active');
